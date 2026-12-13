@@ -4,7 +4,7 @@
 export const HOLYDAYS = [
   { month: 0, day: 1, name: "Novo leto" },
   { month: 0, day: 2, name: "Novo leto" },
-  { month: 0, day: 8, name: "Prešernov dan" },
+  { month: 1, day: 8, name: "Prešernov dan" },
   { month: 3, day: 27, name: "Dan upora proti okupatorju" },
   { month: 4, day: 1, name: "Praznik dela" },
   { month: 4, day: 2, name: "Praznik dela" },
