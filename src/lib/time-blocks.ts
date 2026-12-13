@@ -189,7 +189,7 @@ const getTimeBlocksConfig = (date: Date): TimeBlock[] => {
 	const isHolyday = HOLYDAYS.some(
 		(holyday) => holyday.day === date.getDate() && holyday.month === date.getMonth()
 	);
-	const _isEasterMonday = date.getMonth() === 2 && isEasterMonday(date);
+	const _isEasterMonday = isEasterMonday(date);
 	const isWeekendOrHolyday = isWeekend || isHolyday || _isEasterMonday;
 
 	const isNew = date >= NEW_BLOCKS_FROM;
@@ -248,6 +248,19 @@ export const isHighSeason = (date: Date) => {
 export const isLowSeason = (date: Date) => {
 	const month = date.getMonth();
 	return month >= LOW_SEASON.start && month <= LOW_SEASON.end;
+};
+
+/**
+ * Get the last day of the season a given date falls in.
+ *
+ * @param date Date
+ * @returns Date (end of February or 31 October)
+ */
+export const getSeasonEnd = (date: Date) => {
+	const year = date.getFullYear();
+	if (!isHighSeason(date)) return new Date(year, 9, 31);
+	// High season spans new year; day 0 of March is the last day of February.
+	return new Date(date.getMonth() >= HIGH_SEASON.start ? year + 1 : year, 2, 0);
 };
 
 /**
